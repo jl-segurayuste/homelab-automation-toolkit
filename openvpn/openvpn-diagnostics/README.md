@@ -563,8 +563,8 @@ Reporta bugs o sugerencias a través de Issues en GitHub.
 ## Ver También
 
 - [openvpn-debian-installer.sh](../openvpn-debian-installer/README.md) - Script de instalación de OpenVPN
-- [Documentación oficial OpenVPN](https://openvpn.net/community-resources/)
-- [OpenVPN Troubleshooting Guide](https://community.openvpn.net/openvpn/wiki/TroubleshootingGuide)
+- [Documentación oficial OpenVPN](https://openvpn.net/community-docs/)
+- [OpenVPN: Troubleshooting and Management](https://openvpn.net/community-docs/troubleshooting-and-management/)
 
 ---
 
