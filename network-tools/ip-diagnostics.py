@@ -347,7 +347,7 @@ print(f"Resultados guardados en: {RETRY_DIR}")
     with open(output_script, 'w') as f:
         f.write(script_content)
     
-    os.chmod(output_script, 0o755)
+    os.chmod(output_script, 0o700)  # solo el dueño: el script es para quien lo genera
     
     print(f"Script creado: {output_script}")
     print(f"Ejecuta con: python3 {output_script}")
