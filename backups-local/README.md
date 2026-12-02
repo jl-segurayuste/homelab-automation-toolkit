@@ -38,6 +38,10 @@ bash backup_master.sh
 # 0 2 * * *  /mnt/backup_local/scripts/backup_master.sh
 ```
 
+`backup_cleanup.sh` y `backup_monitor.sh` toman la raíz de `BACKUP_DIR` (por defecto
+`/mnt/backup_local`); la limpieza acepta además `LVM_VG` (vacío = no tocar snapshots) y
+`DRY_RUN=1` para ver qué borraría sin borrar nada.
+
 Cada script sale con **código 1 si algo falla** y `backup_master.sh` también, si hubo algún error:
 así lo ven cron, systemd o la monitorización, además del correo.
 

@@ -61,6 +61,18 @@ Antes de publicar o en cualquier momento: `bash scripts/security/scan-repo.sh`.
 git config core.hooksPath .githooks
 ```
 
+## Pruebas
+
+El CI pasa `shellcheck` a todos los `.sh` y, además, pruebas de comportamiento con
+[bats](https://github.com/bats-core/bats-core) para los scripts que se pueden ejecutar sin
+tocar el sistema (`tests/bats/`: funciones comunes, caducidad de certificados OpenVPN,
+retención y estado de las copias locales):
+
+```bash
+sudo apt install bats
+bats tests/bats
+```
+
 ## Documentación
 
 - [Buenas prácticas y errores comunes (Ansible y Bash)](docs/ansible-bash-buenas-practicas.md)
