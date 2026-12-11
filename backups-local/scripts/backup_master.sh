@@ -28,6 +28,7 @@ run_backup() {
 
 # Contador de errores
 ERRORS=0
+REPORT_FAILED=0
 
 # Ejecutar backups en orden
 run_backup "backup_etc.sh" "Backup de /etc" || ((ERRORS++))
@@ -106,10 +107,14 @@ EOF
         echo "$(date): [OK] Email enviado a ${EMAIL}" | tee -a ${LOG}
     else
         echo "$(date): [X] Error enviando email" | tee -a ${LOG}
+        REPORT_FAILED=1
     fi
 else
     echo "$(date): [!]  comando 'msmtp' no disponible" | tee -a ${LOG}
 fi
 
-# Código de salida != 0 si algo falló, para que cron/systemd/monitorización lo vean.
+# Código de salida != 0 si algo falló, para que cron/systemd/monitorización lo vean:
+# 1 si falló algún backup; 2 si los backups fueron bien pero falló el envío del reporte (si no,
+# nadie se enteraría de que los avisos han dejado de llegar). Sin msmtp no hay email y no es error.
 [ "${ERRORS}" -eq 0 ] || exit 1
+[ "${REPORT_FAILED}" -eq 0 ] || exit 2

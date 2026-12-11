@@ -17,17 +17,30 @@ RUNNING_VMS=$(virsh list --name)
 
 # Reanudar las VMs pase lo que pase: antes, si el script salía a medias (p. ej. en el cd de abajo),
 # las VMs se quedaban suspendidas.
+# Solo se reanudan las que se llegaron a suspender; si una no vuelve, cuenta como error (si no, se
+# quedaría parada y el script terminaría en 0).
+SUSPENDED=""
 resume_vms() {
-    for VM in ${RUNNING_VMS}; do
+    for VM in ${SUSPENDED}; do
         echo "$(date): Reanudando VM: ${VM}" | tee -a "${LOG}"
-        virsh resume "${VM}" || echo "$(date): [X] ERROR reanudando ${VM}" | tee -a "${LOG}"
+        if ! virsh resume "${VM}"; then
+            echo "$(date): [X] ERROR reanudando ${VM}: sigue suspendida" | tee -a "${LOG}"
+            FAILED=$((FAILED + 1))
+        fi
     done
+    SUSPENDED=""
 }
 trap resume_vms EXIT
 
 for VM in ${RUNNING_VMS}; do
     echo "$(date): Suspendiendo VM: ${VM}" | tee -a "${LOG}"
-    virsh suspend "${VM}"
+    if virsh suspend "${VM}"; then
+        SUSPENDED="${SUSPENDED} ${VM}"
+    else
+        # su disco se copiará con la VM en marcha y la copia puede no ser coherente
+        echo "$(date): [X] ERROR suspendiendo ${VM}: su copia puede no ser coherente" | tee -a "${LOG}"
+        FAILED=$((FAILED + 1))
+    fi
 done
 
 # Backup de imágenes de disco

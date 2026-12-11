@@ -43,7 +43,13 @@ bash backup_master.sh
 `DRY_RUN=1` para ver qué borraría sin borrar nada.
 
 Cada script sale con **código 1 si algo falla** y `backup_master.sh` también, si hubo algún error:
-así lo ven cron, systemd o la monitorización, además del correo.
+así lo ven cron, systemd o la monitorización, además del correo. Si los backups fueron bien pero
+falla el envío del reporte, `backup_master.sh` sale con **código 2** (sin `msmtp` no se envía
+nada y no cuenta como error).
+
+`backup_vms_full.sh` suspende las VMs en marcha mientras copia sus discos y las reanuda al acabar,
+también si el script se corta a medias. Cuenta como error que una VM no se pueda suspender (su
+copia puede no ser coherente) o que no se pueda reanudar (se queda parada).
 
 ### Frase de paso de `backup_configs.sh`
 

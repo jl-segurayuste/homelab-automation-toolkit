@@ -4,6 +4,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 [SemVer](https://semver.org/lang/es/). Cada versión publicada tiene su etiqueta `vX.Y.Z` y su
 release en GitHub.
 
+## [Sin publicar]
+
+### Corregido
+- `backup_vms_full.sh`: si una VM no se puede suspender o reanudar, ahora cuenta como error y el
+  script sale con 1. Antes solo se anotaba en el log: la VM podía quedarse suspendida, o su disco
+  copiarse en marcha, y el script terminaba en 0. Solo se reanudan las VMs que se suspendieron.
+- `backup_master.sh`: si falla el envío del reporte por email, sale con código 2 aunque los
+  backups fueran bien; antes terminaba en 0 y nadie se enteraba de que los avisos no llegaban.
+
 ## [1.0.0] — 2026-12-11
 
 Primera versión etiquetada. Recoge el contenido publicado desde el 28/06/2026 y todas las
@@ -54,4 +63,5 @@ correcciones posteriores.
 - gitleaks fijada por SHA en el CI; el script que genera `network-tools/ip-diagnostics.py` se crea
   con permisos 0700 (solo su dueño).
 
+[Sin publicar]: https://github.com/jl-segurayuste/homelab-automation-toolkit/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/jl-segurayuste/homelab-automation-toolkit/releases/tag/v1.0.0
