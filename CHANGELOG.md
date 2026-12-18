@@ -6,12 +6,16 @@ release en GitHub.
 
 ## [Sin publicar]
 
+## [1.0.1] — 2026-12-18
+
 ### Corregido
 - `backup_vms_full.sh`: si una VM no se puede suspender o reanudar, ahora cuenta como error y el
   script sale con 1. Antes solo se anotaba en el log: la VM podía quedarse suspendida, o su disco
   copiarse en marcha, y el script terminaba en 0. Solo se reanudan las VMs que se suspendieron.
 - `backup_master.sh`: si falla el envío del reporte por email, sale con código 2 aunque los
   backups fueran bien; antes terminaba en 0 y nadie se enteraba de que los avisos no llegaban.
+- `ad-powershell/docs/winrm-setup.md`: enlace actual al script `ConfigureRemotingForAnsible.ps1`;
+  el anterior daba 404.
 
 ## [1.0.0] — 2026-12-11
 
@@ -63,5 +67,6 @@ correcciones posteriores.
 - gitleaks fijada por SHA en el CI; el script que genera `network-tools/ip-diagnostics.py` se crea
   con permisos 0700 (solo su dueño).
 
-[Sin publicar]: https://github.com/jl-segurayuste/homelab-automation-toolkit/compare/v1.0.0...HEAD
+[Sin publicar]: https://github.com/jl-segurayuste/homelab-automation-toolkit/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/jl-segurayuste/homelab-automation-toolkit/releases/tag/v1.0.1
 [1.0.0]: https://github.com/jl-segurayuste/homelab-automation-toolkit/releases/tag/v1.0.0
