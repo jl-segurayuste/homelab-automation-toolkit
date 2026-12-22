@@ -22,7 +22,7 @@ jobs:
       contents: read
       pull-requests: read  # gitleaks v3 lee los commits del PR
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
       - name: gitleaks
@@ -35,7 +35,7 @@ jobs:
     name: Reglas del repo (secretos / iconos / nombres)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: scan-repo.sh
         run: bash scripts/security/scan-repo.sh
 
@@ -43,7 +43,7 @@ jobs:
     name: Lint de shell
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Instalar shellcheck
         run: sudo apt-get update -q && sudo apt-get install -y shellcheck
       - name: Ejecutar shellcheck
@@ -56,7 +56,7 @@ jobs:
     name: Pruebas de scripts (bats)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Instalar bats
         run: sudo apt-get update -q && sudo apt-get install -y bats
       - name: Ejecutar pruebas
@@ -66,7 +66,7 @@ jobs:
     name: PowerShell (sintaxis, PSScriptAnalyzer y pruebas)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Sintaxis
         shell: pwsh
         run: |
