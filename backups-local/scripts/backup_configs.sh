@@ -29,7 +29,7 @@ TEMP_DIR=$(mktemp -d) || fail "mktemp"
 trap 'rm -rf "${TEMP_DIR}" "${ARCHIVE}"' EXIT
 
 # SSH
-cp -r ~/.ssh "${TEMP_DIR}/" || fail "copia de ~/.ssh"
+cp -a ~/.ssh "${TEMP_DIR}/" || fail "copia de ~/.ssh"
 
 # GPG
 gpg --export --armor > "${TEMP_DIR}/gpg_public_keys.asc" || fail "exportar claves públicas GPG"
@@ -37,18 +37,18 @@ gpg --export-secret-keys --armor > "${TEMP_DIR}/gpg_private_keys.asc" || fail "e
 
 # Ansible (si aplica)
 if [ -d ~/ansible ]; then
-    cp -r ~/ansible "${TEMP_DIR}/" || fail "copia de ~/ansible"
+    cp -a ~/ansible "${TEMP_DIR}/" || fail "copia de ~/ansible"
 fi
 
 # Opcionales: pueden no existir
 cp ~/.gitconfig "${TEMP_DIR}/" 2>/dev/null
 cp ~/.bashrc ~/.bash_aliases ~/.profile "${TEMP_DIR}/" 2>/dev/null
 cp ~/.vimrc "${TEMP_DIR}/" 2>/dev/null
-[ -d ~/.config/nvim ] && cp -r ~/.config/nvim "${TEMP_DIR}/"
+[ -d ~/.config/nvim ] && cp -a ~/.config/nvim "${TEMP_DIR}/"
 
 # OpenVPN configs
 if [ -d ~/openvpn ]; then
-    cp -r ~/openvpn "${TEMP_DIR}/" || fail "copia de ~/openvpn"
+    cp -a ~/openvpn "${TEMP_DIR}/" || fail "copia de ~/openvpn"
 fi
 
 # Comprimir y cifrar; el .tar.gz sin cifrar solo se borra (trap) después de cifrar con éxito

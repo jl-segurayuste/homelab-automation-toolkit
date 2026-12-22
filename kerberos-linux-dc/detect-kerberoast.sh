@@ -27,7 +27,7 @@ for u in "${USERS[@]}"; do
   show=$(samba-tool user show "$u" 2>/dev/null) || continue
 
   # Kerberoasting: SPN en cuenta de usuario (krbtgt se ignora)
-  if [[ "$u" != "krbtgt" ]] && echo "$show" | grep -qiE '^servicePrincipalName'; then
+  if [[ "$u" != "krbtgt" ]] && grep -qiE '^servicePrincipalName' <<< "$show"; then
     warn "Kerberoastable (SPN en cuenta de usuario): $u"
     kerberoast=$((kerberoast+1))
   fi

@@ -36,7 +36,7 @@ echo "--- Cuentas con contrasena que nunca expira ---"
 if samba-tool user list >/dev/null 2>&1; then
   while read -r u; do
     [[ -z "$u" ]] && continue
-    if samba-tool user show "$u" 2>/dev/null | grep -qiE 'userAccountControl.*DONT_EXPIRE_PASSWD|PASSWD_NOTREQD'; then
+    if grep -qiE 'userAccountControl.*DONT_EXPIRE_PASSWD|PASSWD_NOTREQD' < <(samba-tool user show "$u" 2>/dev/null); then
       warn "Cuenta de riesgo (no expira / sin password requerido): $u"
     fi
   done < <(samba-tool user list 2>/dev/null)

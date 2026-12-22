@@ -77,7 +77,7 @@ else
 EOF
     exit 2
   fi
-  if [[ -n "$SALT" ]] && ! printf 'addent\nquit\n' | ktutil 2>&1 | grep -q -- '-s salt'; then
+  if [[ -n "$SALT" ]] && ! grep -q -- '-s salt' < <(printf 'addent\nquit\n' | ktutil 2>&1); then
     echo "[ERROR] Este ktutil no admite -s (salt); hace falta krb5 1.16 o superior (RHEL 8, Debian 10)." >&2; exit 1
   fi
   if [[ -z "$SALT" && "$NAME" != */* ]]; then
@@ -88,6 +88,7 @@ EOF
   [[ "$KVNO" =~ ^[0-9]+$ ]] || { echo "[ERROR] KVNO no valido: '$KVNO'." >&2; exit 2; }
   [[ -e "$KEYTAB" ]] && { echo "[ERROR] '$KEYTAB' ya existe: ktutil anadiria las entradas en lugar de sustituirlas. Muevelo antes." >&2; exit 1; }
 
+  umask 077   # ktutil crea el fichero con los permisos por defecto: legible hasta el chmod
   echo "[*] Generando keytab con ktutil para '$PRINCIPAL' (solo AES, KVNO $KVNO${SALT:+, salt $SALT})."
   echo "    El KVNO debe ser el de la cuenta (msDS-KeyVersionNumber en AD)."
   read -rs -p "Contrasena de la cuenta (no se mostrara): " KPW; echo
@@ -109,7 +110,7 @@ echo "[*] Contenido (enctypes):"
 klist -kte "$KEYTAB" 2>/dev/null || true
 
 # Aviso si hay cifrados debiles
-if klist -kte "$KEYTAB" 2>/dev/null | grep -qiE 'arcfour|rc4|des-cbc|des-cbc-crc|des3'; then
+if grep -qiE 'arcfour|rc4|des-cbc|des-cbc-crc|des3' < <(klist -kte "$KEYTAB" 2>/dev/null); then
   echo "[WARN] El keytab contiene cifrados DEBILES (no-AES). Regeneralo solo con AES."
 fi
 

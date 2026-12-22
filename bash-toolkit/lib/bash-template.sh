@@ -217,7 +217,7 @@ filter_files() {
 	log INFO "Filtrando en $src patron=$pattern modo=$mode"
 	local f; while IFS= read -r -d '' f; do
 		local base; base="$(basename "$f")"
-		if echo "$base" | grep -q -E "$pattern"; then
+		if grep -q -E "$pattern" <<< "$base"; then
 			[ "$mode" = include ] && cp -a "$f" "$dst/" && log DEBUG "Incluido: $base" || log DEBUG "Excluido: $base"
 		else
 			[ "$mode" = exclude ] && cp -a "$f" "$dst/" && log DEBUG "Incluido: $base" || log DEBUG "Excluido: $base"

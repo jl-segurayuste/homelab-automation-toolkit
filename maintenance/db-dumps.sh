@@ -29,7 +29,7 @@ MYSQL_TARGETS=(
 DEST="$DEST_BASE/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$DEST" "$(dirname "$LOG")"
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$LOG"; }
-running() { docker ps --format '{{.Names}}' | grep -qx "$1"; }
+running() { grep -qxF -- "$1" < <(docker ps --format '{{.Names}}'); }
 notify() { [ -n "$NTFY_URL" ] && curl -fsS -m 10 "$@" "$NTFY_URL" >/dev/null 2>&1 || true; }
 
 ok=0; fail=0

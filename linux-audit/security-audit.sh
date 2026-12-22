@@ -39,11 +39,11 @@ else
 fi
 
 section "Firewall"
-if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -qi 'Status: active'; then
+if command -v ufw >/dev/null 2>&1 && grep -qi 'Status: active' < <(ufw status 2>/dev/null); then
   okay "UFW activo"
-elif command -v firewall-cmd >/dev/null 2>&1 && firewall-cmd --state 2>/dev/null | grep -qi running; then
+elif command -v firewall-cmd >/dev/null 2>&1 && grep -qix running < <(firewall-cmd --state 2>/dev/null); then
   okay "firewalld activo"
-elif command -v nft >/dev/null 2>&1 && nft list ruleset 2>/dev/null | grep -q 'chain'; then
+elif command -v nft >/dev/null 2>&1 && grep -q 'chain' < <(nft list ruleset 2>/dev/null); then
   okay "nftables con reglas cargadas"
 else
   warn "No se detecta firewall activo (UFW/firewalld/nftables)"

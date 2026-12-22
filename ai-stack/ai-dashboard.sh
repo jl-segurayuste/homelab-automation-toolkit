@@ -26,7 +26,7 @@ while true; do
 
     echo "[SERVICIOS]"
     systemctl is-active --quiet ollama && echo "  Ollama:     activo" || echo "  Ollama:     inactivo"
-    docker ps --format '{{.Names}}' 2>/dev/null | grep -q "${WEBUI_CONTAINER}" \
+    grep -q "${WEBUI_CONTAINER}" < <(docker ps --format '{{.Names}}' 2>/dev/null) \
         && echo "  Open WebUI: activo" || echo "  Open WebUI: inactivo"
     echo
 

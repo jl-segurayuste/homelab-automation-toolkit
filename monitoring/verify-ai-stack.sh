@@ -21,7 +21,7 @@ command -v ollama >/dev/null 2>&1 && ollama list | tail -n +2 | awk '{print "  -
 
 echo
 echo "3. Open WebUI:"
-docker ps --format '{{.Names}}' 2>/dev/null | grep -q "${WEBUI_CONTAINER}" && echo "  [OK] contenedor activo" || echo "  [X] contenedor inactivo"
+grep -q "${WEBUI_CONTAINER}" < <(docker ps --format '{{.Names}}' 2>/dev/null) && echo "  [OK] contenedor activo" || echo "  [X] contenedor inactivo"
 curl -sf "${WEBUI_URL}" >/dev/null && echo "  [OK] web accesible" || echo "  [X] web no accesible"
 
 echo
@@ -31,7 +31,7 @@ docker exec "${WEBUI_CONTAINER}" curl -sf "http://172.17.0.1:11434/api/tags" >/d
 
 echo
 echo "5. Firewall:"
-sudo ufw status 2>/dev/null | grep -q "Status: active" && echo "  [OK] UFW activo" || echo "  [i] UFW inactivo"
+grep -q "Status: active" < <(sudo ufw status 2>/dev/null) && echo "  [OK] UFW activo" || echo "  [i] UFW inactivo"
 
 echo
 echo "6. Recursos:"

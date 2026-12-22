@@ -49,7 +49,7 @@ done
 if command -v docker >/dev/null 2>&1; then
     for c in "${CONTAINERS[@]}"; do
         [ -n "$c" ] || continue
-        docker ps --format '{{.Names}}' | grep -qx "$c" || ALERTS+="[X] Contenedor caido: ${c}\n"
+        grep -qxF -- "$c" < <(docker ps --format '{{.Names}}') || ALERTS+="[X] Contenedor caido: ${c}\n"
     done
 fi
 

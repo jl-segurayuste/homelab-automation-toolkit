@@ -6,6 +6,16 @@ release en GitHub.
 
 ## [Sin publicar]
 
+### Seguridad
+- `generate-keytab.sh`: con `ktutil`, el keytab se podía leer por otros usuarios desde que se creaba
+  hasta el `chmod`. Ahora nace ya con permisos 600.
+
+### Corregido
+- Las comprobaciones `comando | grep -q` con `pipefail` podían fallar al azar aunque el texto
+  estuviera: `health-alerts.sh` avisaba de un contenedor caído que funcionaba, y
+  `security-audit.sh`, `detect-kerberoast.sh` y `generate-keytab.sh` podían no ver lo que buscan.
+- `backup_configs.sh` conserva los permisos y las fechas de los ficheros copiados.
+
 ## [1.0.1] — 2026-12-18
 
 ### Corregido

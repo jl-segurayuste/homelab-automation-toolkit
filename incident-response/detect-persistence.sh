@@ -30,7 +30,7 @@ done
 
 # 4. LD_PRELOAD / librerias precargadas (hijacking)
 if [[ -s /etc/ld.so.preload ]]; then flag "/etc/ld.so.preload NO esta vacio:"; sed 's/^/    /' /etc/ld.so.preload; else okay "/etc/ld.so.preload vacio o ausente"; fi
-env | grep -q '^LD_PRELOAD=' && flag "LD_PRELOAD definido en el entorno actual" || true
+grep -q '^LD_PRELOAD=' < <(env) && flag "LD_PRELOAD definido en el entorno actual" || true
 
 # 5. Claves SSH autorizadas (posible puerta trasera)
 for h in /root /home/*; do
